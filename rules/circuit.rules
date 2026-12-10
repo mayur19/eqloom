@@ -1,0 +1,23 @@
+; Boolean circuits. #0 and #1 are the constant wires.
+
+comm-and:       (and ?a ?b) => (and ?b ?a)
+comm-or:        (or ?a ?b) => (or ?b ?a)
+comm-xor:       (xor ?a ?b) => (xor ?b ?a)
+assoc-and:      (and ?a (and ?b ?c)) <=> (and (and ?a ?b) ?c)
+assoc-or:       (or ?a (or ?b ?c)) <=> (or (or ?a ?b) ?c)
+assoc-xor:      (xor ?a (xor ?b ?c)) <=> (xor (xor ?a ?b) ?c)
+not-and:        (not (and ?a ?b)) <=> (or (not ?a) (not ?b))
+not-or:         (not (or ?a ?b)) <=> (and (not ?a) (not ?b))
+not-not:        (not (not ?a)) <=> ?a
+xor-zero:       (xor ?a #0) <=> ?a
+and-one:        (and ?a #1) <=> ?a
+or-zero:        (or ?a #0) <=> ?a
+and-zero:       (and ?a #0) => #0
+xor-self:       (xor ?a ?a) => #0
+and-self:       (and ?a ?a) => ?a
+or-self:        (or ?a ?a) => ?a
+absorb-and:     (and ?a (or ?a ?b)) => ?a
+absorb-or:      (or ?a (and ?a ?b)) => ?a
+distribute-and: (and ?a (or ?b ?c)) <=> (or (and ?a ?b) (and ?a ?c))
+mux-expand:     (mux ?s ?a ?b) <=> (or (and ?s ?a) (and (not ?s) ?b))
+xor-expand:     (xor ?a ?b) <=> (or (and ?a (not ?b)) (and (not ?a) ?b))

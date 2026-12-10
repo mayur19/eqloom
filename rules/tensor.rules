@@ -1,0 +1,12 @@
+; Matrix expressions. Leaves carry their shape: A1@64x128.
+; Costs are multiply-add counts, so reassociating a product chain can
+; change the cost by orders of magnitude.
+
+assoc-mm:         (mm ?a (mm ?b ?c)) <=> (mm (mm ?a ?b) ?c)
+tr-tr:            (tr (tr ?a)) <=> ?a
+tr-mm:            (tr (mm ?a ?b)) <=> (mm (tr ?b) (tr ?a))
+tr-add:           (tr (add ?a ?b)) <=> (add (tr ?a) (tr ?b))
+comm-add:         (add ?a ?b) => (add ?b ?a)
+assoc-add:        (add ?a (add ?b ?c)) <=> (add (add ?a ?b) ?c)
+distribute-left:  (mm ?a (add ?b ?c)) <=> (add (mm ?a ?b) (mm ?a ?c))
+distribute-right: (mm (add ?a ?b) ?c) <=> (add (mm ?a ?c) (mm ?b ?c))

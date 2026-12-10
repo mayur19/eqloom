@@ -1,0 +1,18 @@
+; Arithmetic over 64-bit wrapping integers (a commutative ring).
+; Every rule here is an identity in that ring, so any extracted term must
+; evaluate to the same values as the input (checked by eqloom-check).
+
+comm-add:   (+ ?a ?b) => (+ ?b ?a)
+comm-mul:   (* ?a ?b) => (* ?b ?a)
+assoc-add:  (+ ?a (+ ?b ?c)) <=> (+ (+ ?a ?b) ?c)
+assoc-mul:  (* ?a (* ?b ?c)) <=> (* (* ?a ?b) ?c)
+distribute: (* ?a (+ ?b ?c)) <=> (+ (* ?a ?b) (* ?a ?c))
+add-zero:   (+ ?a #0) <=> ?a
+mul-one:    (* ?a #1) <=> ?a
+mul-zero:   (* ?a #0) => #0
+sub-self:   (- ?a ?a) => #0
+sub-to-add: (- ?a ?b) <=> (+ ?a (neg ?b))
+neg-neg:    (neg (neg ?a)) <=> ?a
+neg-mul:    (* (neg ?a) ?b) <=> (neg (* ?a ?b))
+mul-two:    (* ?a #2) <=> (shl ?a #1)
+add-self:   (+ ?a ?a) <=> (shl ?a #1)

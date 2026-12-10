@@ -1,0 +1,33 @@
+[package]
+name = "eqloom"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+license = "MIT"
+description = "Equality-saturation rewrite engine with cheapest-expression extraction"
+publish = false
+
+# No dependencies on purpose: the target machine is offline and the
+# standard library is all we can count on.
+[dependencies]
+
+[profile.release]
+debug = 1
+lto = "thin"
+codegen-units = 4
+
+[[bin]]
+name = "eqloom"
+path = "src/bin/eqloom.rs"
+
+[[bin]]
+name = "eqloom-gen"
+path = "src/bin/eqloom-gen.rs"
+
+[[bin]]
+name = "eqloom-check"
+path = "src/bin/eqloom-check.rs"
+
+[[bin]]
+name = "eqloom-bench"
+path = "src/bin/eqloom-bench.rs"
