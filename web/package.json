@@ -1,0 +1,14 @@
+{
+  "name": "eqloom-viewer",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Browser viewer for eqloom e-graph dumps",
+  "scripts": {
+    "build": "tsc -p .",
+    "check": "tsc -p . --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0"
+  }
+}

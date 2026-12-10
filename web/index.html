@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>eqloom viewer</title>
+  <style>
+    body { margin: 0; font: 13px/1.4 system-ui, sans-serif; display: grid; grid-template-columns: 1fr 320px; height: 100vh; }
+    header { grid-column: 1 / 3; padding: 6px 10px; border-bottom: 1px solid #ccc; display: flex; gap: 12px; align-items: center; }
+    canvas { width: 100%; height: calc(100vh - 40px); display: block; background: #fafafa; }
+    aside { border-left: 1px solid #ccc; overflow: auto; padding: 8px; height: calc(100vh - 56px); }
+    code { font-size: 12px; }
+    .muted { color: #777; }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>eqloom</strong>
+    <input type="file" id="file" accept=".json">
+    <span id="summary" class="muted">Load the output of <code>eqloom dump FILE.eqd &gt; graph.json</code></span>
+  </header>
+  <canvas id="view"></canvas>
+  <aside id="detail"><p class="muted">Click a class to see its nodes.</p></aside>
+  <script type="module" src="dist/main.js"></script>
+</body>
+</html>
