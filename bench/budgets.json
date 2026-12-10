@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "machine": "reference machine: 4 cores, 16 GB RAM, no GPU, Linux",
+  "note": "All budgets are defined at full scale. Runs with --scale below full are NOT ELIGIBLE.",
+  "budgets": [
+    {"id": "B01", "title": "arith 5M nodes: saturate + extract (mixed)", "kind": "pipeline", "workload": "arith", "nodes": 5000000, "seed": 1, "metric": "wall_ms", "max": 60000, "task": "EQ-1101"},
+    {"id": "B02", "title": "circuit 2M gates: saturate + extract (mixed)", "kind": "pipeline", "workload": "circuit", "nodes": 2000000, "seed": 1, "metric": "wall_ms", "max": 90000, "task": "EQ-1102"},
+    {"id": "B03", "title": "tensor 1M ops: saturate + extract (mixed)", "kind": "pipeline", "workload": "tensor", "nodes": 1000000, "seed": 1, "metric": "wall_ms", "max": 45000, "task": "EQ-1103"},
+    {"id": "B04", "title": "arith 5M nodes: peak memory, whole process", "kind": "pipeline_rss", "workload": "arith", "nodes": 5000000, "seed": 1, "metric": "peak_mib", "max": 12288, "task": "EQ-1104"},
+    {"id": "B05", "title": "arith 5M nodes: load DAG into e-graph", "kind": "load", "workload": "arith", "nodes": 5000000, "seed": 1, "metric": "wall_ms", "max": 1500, "task": "EQ-111"},
+    {"id": "B06", "title": "arith 5M nodes: 1M random unions + rebuild", "kind": "rebuild", "workload": "arith", "nodes": 5000000, "seed": 1, "metric": "wall_ms", "max": 3000, "task": "EQ-104"},
+    {"id": "B07", "title": "circuit 2M gates: e-matching rate, all rules", "kind": "match_rate", "workload": "circuit", "nodes": 2000000, "seed": 1, "metric": "matches_per_s", "min": 5000000, "task": "EQ-1106"},
+    {"id": "B08", "title": "small suite: exact extraction, all cases", "kind": "extract_small", "workload": "arith", "nodes": 0, "seed": 1, "metric": "wall_ms", "max": 20000, "task": "EQ-1105"},
+    {"id": "B09", "title": "arith 5M nodes: write + read .eqd text", "kind": "io", "workload": "arith", "nodes": 5000000, "seed": 1, "metric": "wall_ms", "max": 1000, "task": "EQ-013"},
+    {"id": "B10", "title": "arith 5M nodes: generator", "kind": "generate", "workload": "arith", "nodes": 5000000, "seed": 1, "metric": "wall_ms", "max": 2500, "task": "EQ-1203"},
+    {"id": "B11", "title": "tensor 1M ops: generator", "kind": "generate", "workload": "tensor", "nodes": 1000000, "seed": 1, "metric": "wall_ms", "max": 500, "task": "EQ-1203"},
+    {"id": "B12", "title": "circuit 2M gates: peak memory, whole process", "kind": "pipeline_rss", "workload": "circuit", "nodes": 2000000, "seed": 1, "metric": "peak_mib", "max": 8192, "task": "EQ-1104"}
+  ]
+}
